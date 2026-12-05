@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1>Track Your Shipment</h1>
+    <p>Enter your tracking reference to check your delivery status.</p>
+
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label for="tracking_id">Tracking Reference</label>
+        <input type="text" id="tracking_id" name="tracking_id"
+               placeholder="Example: SH-1234567890" required>
+
+        <button type="submit">Track Shipment</button>
+    </form>
+</div>
+{% endblock %}

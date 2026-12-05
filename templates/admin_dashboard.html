@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>SwiftHaul Admin Dashboard</h1>
+    <p>Welcome, {{ current_user.username }}.</p>
+
+    <form method="POST" action="{{ url_for('admin_logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Logout</button>
+    </form>
+
+    <hr>
+
+    <h2>Shipment Overview</h2>
+
+    <div class="dashboard-stats">
+        <div>
+            <h3>{{ total_shipments }}</h3>
+            <p>Total Shipments</p>
+        </div>
+
+        <div>
+            <h3>{{ in_transit }}</h3>
+            <p>In Transit</p>
+        </div>
+
+        <div>
+            <h3>{{ delivered }}</h3>
+            <p>Delivered</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <h2>Manage Shipments</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Tracking ID</th>
+                <th>Sender</th>
+                <th>Recipient</th>
+                <th>Origin</th>
+                <th>Destination</th>
+                <th>Current Status</th>
+                <th>Update Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for shipment in shipments %}
+            <tr>
+                <td>{{ shipment.tracking_id }}</td>
+                <td>{{ shipment.sender_name }}</td>
+                <td>{{ shipment.recipient_name }}</td>
+                <td>{{ shipment.origin }}</td>
+                <td>{{ shipment.destination }}</td>
+                <td>{{ shipment.status }}</td>
+
+                <td>
+                    <form method="POST"
+                          action="{{ url_for('update_shipment', shipment_id=shipment.id) }}">
+
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <select name="status" required>
+                            {% for status in [
+                                "Booked",
+                                "Picked Up",
+                                "In Transit",
+                                "Arrived at Sorting Facility",
+                                "Out for Delivery",
+                                "Delivered",
+                                "Delivery Failed"
+                            ] %}
+                                <option value="{{ status }}"
+                                    {% if shipment.status == status %}selected{% endif %}>
+                                    {{ status }}
+                                </option>
+                            {% endfor %}
+                        </select>
+
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="7">No shipments registered yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

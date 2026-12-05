@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Page not found | SwiftHaul{% endblock %}
+{% block content %}
+<section class="success-card"><p class="eyebrow">404 ERROR</p><h1>We couldn't find that page.</h1><a class="button primary" href="{{ url_for('home') }}">Return home</a></section>
+{% endblock %}

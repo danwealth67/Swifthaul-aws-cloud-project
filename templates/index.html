@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}SwiftHaul | Shipment management{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">SHIPMENT MANAGEMENT, MADE SIMPLE</p>
+        <h1>Every delivery has a destination. <span>We help you get there.</span></h1>
+        <p class="hero-text">Book a shipment and follow its progress with a unique tracking reference.</p>
+        <div class="hero-actions">
+            <a class="button primary" href="{{ url_for('register_shipment') }}">Book a shipment</a>
+            <a class="button secondary" href="{{ url_for('track_shipment') }}">Track a shipment</a>
+        </div>
+    </div>
+    <div class="hero-card">
+        <div class="route-line"><span>FROM</span><span>TO</span></div>
+        <div class="route-points"><span class="route-dot"></span><span class="route-dash"></span><span class="route-dot destination"></span></div>
+        <h2>Stay informed at every step.</h2>
+        <p>Use your tracking reference to look up your shipment status.</p>
+        <a href="{{ url_for('track_shipment') }}" class="text-link">Track your package →</a>
+    </div>
+</section>
+
+<section class="feature-grid">
+    <article class="feature-card"><span class="feature-number">01</span><h3>Book</h3><p>Enter sender, recipient and route details to register a shipment.</p></article>
+    <article class="feature-card"><span class="feature-number">02</span><h3>Track</h3><p>Receive a unique reference and use it to look up your shipment.</p></article>
+    <article class="feature-card"><span class="feature-number">03</span><h3>Stay updated</h3><p>View the latest status recorded for your shipment.</p></article>
+</section>
+
+{% if recent_shipments %}
+<section class="recent-section">
+    <div class="section-heading"><div><p class="eyebrow">LOCAL DEMO DATA</p><h2>Recently registered shipments</h2></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Tracking ID</th><th>Destination</th><th>Status</th></tr></thead><tbody>
+    {% for shipment in recent_shipments %}
+    <tr><td><a href="{{ url_for('shipment_details', tracking_id=shipment.tracking_id) }}">{{ shipment.tracking_id }}</a></td><td>{{ shipment.destination }}</td><td><span class="status">{{ shipment.status }}</span></td></tr>
+    {% endfor %}
+    </tbody></table></div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ shipment.tracking_id }} | SwiftHaul{% endblock %}
+{% block content %}
+<section class="details-page">
+    <p class="eyebrow">SHIPMENT DETAILS</p>
+    <h1>Shipment {{ shipment.tracking_id }}</h1>
+    <div class="details-card">
+        <div class="details-top"><span class="status">{{ shipment.status }}</span><span class="muted">Registered {{ shipment.created_at.strftime('%d %b %Y, %H:%M UTC') }}</span></div>
+        <div class="route-details"><div><span>ORIGIN</span><strong>{{ shipment.origin }}</strong></div><div class="route-arrow">→</div><div><span>DESTINATION</span><strong>{{ shipment.destination }}</strong></div></div>
+        <dl class="details-list">
+            <div><dt>Sender</dt><dd>{{ shipment.sender_name }}</dd></div>
+            <div><dt>Recipient</dt><dd>{{ shipment.recipient_name }}</dd></div>
+            {% if shipment.recipient_email %}<div><dt>Recipient email</dt><dd>{{ shipment.recipient_email }}</dd></div>{% endif %}
+        </dl>
+    </div>
+    <a class="text-link" href="{{ url_for('track_shipment') }}">← Track another shipment</a>
+</section>
+{% endblock %}
