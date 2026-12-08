@@ -14,3 +14,5 @@ class Config:
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     DEBUG = os.getenv("FLASK_DEBUG", "true").lower() == "true"
+    AWS_REGION = os.getenv("AWS_REGION", "eu-north-1")
+    S3_BUCKET = os.getenv("S3_BUCKET", "swifthaul-storage")

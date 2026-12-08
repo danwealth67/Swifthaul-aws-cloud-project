@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Become a Rider | SwiftHaul{% endblock %}
+
+{% block content %}
+
+<section class="form-section rider-application-page">
+
+    <div class="section-heading">
+        <p class="eyebrow">JOIN OUR DELIVERY NETWORK</p>
+        <h1>Become a SwiftHaul Rider</h1>
+        <p>
+            Apply to join our delivery network. Complete your details
+            below and our team will review your application.
+        </p>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data" class="shipment-form">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <h2>Personal Information</h2>
+
+        <label for="full_name">Full Name *</label>
+        <input type="text" id="full_name" name="full_name"
+               maxlength="120" required>
+
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" name="email"
+               maxlength="255" required>
+
+        <label for="phone">Phone Number *</label>
+        <input type="tel" id="phone" name="phone"
+               maxlength="30" required>
+
+        <label for="address">Residential Address *</label>
+        <textarea id="address" name="address"
+                  maxlength="255" required></textarea>
+
+        <h2>Delivery Information</h2>
+
+        <label for="operating_location">Preferred Operating Location *</label>
+        <input type="text" id="operating_location"
+               name="operating_location" maxlength="120" required>
+
+        <label for="vehicle_type">Vehicle Type *</label>
+        <select id="vehicle_type" name="vehicle_type" required>
+            <option value="">Select your vehicle</option>
+            <option value="Motorcycle">Motorcycle</option>
+            <option value="Bicycle">Bicycle</option>
+            <option value="Car">Car</option>
+            <option value="Van">Van</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label for="experience">Delivery Experience</label>
+        <textarea id="experience" name="experience"
+                  placeholder="Tell us about your delivery experience"></textarea>
+
+        <h2>Supporting Documents</h2>
+
+        <label for="passport_photo">Passport Photograph *</label>
+        <input type="file" id="passport_photo"
+               name="passport_photo"
+               accept="image/jpeg,image/png,image/webp" required>
+
+        <label for="id_document">Identification Document *</label>
+        <input type="file" id="id_document"
+               name="id_document"
+               accept="image/jpeg,image/png,application/pdf" required>
+
+        <p class="form-note">
+            Your personal information and documents will be handled
+            securely and reviewed only for rider recruitment.
+        </p>
+
+        <button type="submit" class="btn btn-primary" id="rider-submit">
+            Submit Rider Application
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

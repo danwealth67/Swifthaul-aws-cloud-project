@@ -1,39 +1,208 @@
 {% extends "base.html" %}
-{% block title %}SwiftHaul | Shipment management{% endblock %}
+
+{% block title %}SwiftHaul | Reliable Logistics and Package Delivery{% endblock %}
+
 {% block content %}
+
+<!-- HERO SECTION -->
+
 <section class="hero">
+
     <div class="hero-copy">
-        <p class="eyebrow">SHIPMENT MANAGEMENT, MADE SIMPLE</p>
-        <h1>Every delivery has a destination. <span>We help you get there.</span></h1>
-        <p class="hero-text">Book a shipment and follow its progress with a unique tracking reference.</p>
+
+        <p class="eyebrow">SMARTER LOGISTICS. RELIABLE DELIVERIES.</p>
+
+        <h1>
+            Moving what matters.
+            <span>Delivering with care.</span>
+        </h1>
+
+        <p class="hero-text">
+            From package collection to final delivery, SwiftHaul makes
+            sending and tracking shipments simpler, safer and more reliable.
+        </p>
+
         <div class="hero-actions">
-            <a class="button primary" href="{{ url_for('register_shipment') }}">Book a shipment</a>
-            <a class="button secondary" href="{{ url_for('track_shipment') }}">Track a shipment</a>
+
+            <a class="button primary"
+               href="{{ url_for('register_shipment') }}">
+                Ship a package →
+            </a>
+
+            <a class="button secondary"
+               href="{{ url_for('track_shipment') }}">
+                Track shipment
+            </a>
+
         </div>
+
+        <p class="form-note">
+            Book your shipment and follow its journey with a unique tracking reference.
+        </p>
+
     </div>
+
     <div class="hero-card">
-        <div class="route-line"><span>FROM</span><span>TO</span></div>
-        <div class="route-points"><span class="route-dot"></span><span class="route-dash"></span><span class="route-dot destination"></span></div>
-        <h2>Stay informed at every step.</h2>
-        <p>Use your tracking reference to look up your shipment status.</p>
-        <a href="{{ url_for('track_shipment') }}" class="text-link">Track your package →</a>
+
+        <p class="eyebrow">YOUR DELIVERY JOURNEY</p>
+
+        <div class="route-line">
+            <span>COLLECTION</span>
+            <span>DELIVERY</span>
+        </div>
+
+        <div class="route-points">
+            <span class="route-dot"></span>
+            <span class="route-dash"></span>
+            <span class="route-dot destination"></span>
+        </div>
+
+        <h2>Your package. Every step accounted for.</h2>
+
+        <p>
+            Stay informed about your shipment from registration
+            to its final destination.
+        </p>
+
+        <a href="{{ url_for('track_shipment') }}" class="text-link">
+            Track your package →
+        </a>
+
     </div>
+
 </section>
 
-<section class="feature-grid">
-    <article class="feature-card"><span class="feature-number">01</span><h3>Book</h3><p>Enter sender, recipient and route details to register a shipment.</p></article>
-    <article class="feature-card"><span class="feature-number">02</span><h3>Track</h3><p>Receive a unique reference and use it to look up your shipment.</p></article>
-    <article class="feature-card"><span class="feature-number">03</span><h3>Stay updated</h3><p>View the latest status recorded for your shipment.</p></article>
+
+<!-- SERVICES SECTION -->
+
+<section class="home-section">
+
+    <div class="section-heading">
+        <p class="eyebrow">WHAT WE DO</p>
+        <h2>Logistics made simpler</h2>
+        <p>
+            Practical delivery services designed to keep your packages moving.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+
+        <article class="feature-card">
+            <span class="feature-number">01</span>
+            <h3>Package Delivery</h3>
+            <p>
+                Register your shipment and provide the information
+                needed to arrange delivery.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <span class="feature-number">02</span>
+            <h3>Shipment Tracking</h3>
+            <p>
+                Use your unique tracking reference to check
+                the latest recorded shipment status.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <span class="feature-number">03</span>
+            <h3>Accountable Handling</h3>
+            <p>
+                Our planned shipment management system will
+                record important handling and delivery events.
+            </p>
+        </article>
+
+    </div>
+
 </section>
 
-{% if recent_shipments %}
-<section class="recent-section">
-    <div class="section-heading"><div><p class="eyebrow">LOCAL DEMO DATA</p><h2>Recently registered shipments</h2></div></div>
-    <div class="table-wrap"><table><thead><tr><th>Tracking ID</th><th>Destination</th><th>Status</th></tr></thead><tbody>
-    {% for shipment in recent_shipments %}
-    <tr><td><a href="{{ url_for('shipment_details', tracking_id=shipment.tracking_id) }}">{{ shipment.tracking_id }}</a></td><td>{{ shipment.destination }}</td><td><span class="status">{{ shipment.status }}</span></td></tr>
-    {% endfor %}
-    </tbody></table></div>
+
+<!-- HOW IT WORKS -->
+
+<section class="home-section process-section">
+
+    <div class="section-heading">
+        <p class="eyebrow">HOW IT WORKS</p>
+        <h2>Three steps to get started</h2>
+    </div>
+
+    <div class="process-grid">
+
+        <article class="process-card">
+            <div class="process-number">1</div>
+            <h3>Book your shipment</h3>
+            <p>
+                Enter your sender, recipient and package details.
+            </p>
+        </article>
+
+        <article class="process-card">
+            <div class="process-number">2</div>
+            <h3>Follow its journey</h3>
+            <p>
+                Receive a tracking reference and check shipment progress.
+            </p>
+        </article>
+
+        <article class="process-card">
+            <div class="process-number">3</div>
+            <h3>Receive your delivery</h3>
+            <p>
+                Your package progresses through the delivery process
+                until its final destination.
+            </p>
+        </article>
+
+    </div>
+
 </section>
-{% endif %}
+
+
+<!-- RIDER RECRUITMENT -->
+
+<div class="rider-action">
+    <span class="rider-badge">RIDER OPPORTUNITIES</span>
+
+    <p>
+        Ready to join our delivery network?
+        Submit your application and become part of SwiftHaul.
+    </p>
+
+    <a href="{{ url_for('rider_application') }}" class="btn btn-primary">
+        Apply to Become a Rider →
+    </a>
+</div>
+
+
+<!-- CUSTOMER SUPPORT -->
+
+<section class="support-section">
+
+    <p class="eyebrow">WE ARE HERE TO HELP</p>
+
+    <h2>Every shipment deserves attention.</h2>
+
+    <p>
+        Have a package to send or need to check a shipment?
+        Start with SwiftHaul today.
+    </p>
+
+    <div class="hero-actions">
+
+        <a href="{{ url_for('register_shipment') }}"
+           class="button primary">
+            Book a shipment
+        </a>
+
+        <a href="{{ url_for('track_shipment') }}"
+           class="button secondary">
+            Track a shipment
+        </a>
+
+    </div>
+
+</section>
+
 {% endblock %}

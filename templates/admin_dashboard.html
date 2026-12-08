@@ -1,100 +1,228 @@
 {% extends "base.html" %}
 
+{% block title %}Admin Dashboard | SwiftHaul{% endblock %}
+
 {% block content %}
 
-<div class="container">
+<div class="container admin-dashboard">
 
-    <h1>SwiftHaul Admin Dashboard</h1>
-    <p>Welcome, {{ current_user.username }}.</p>
-
-    <form method="POST" action="{{ url_for('admin_logout') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="submit">Logout</button>
-    </form>
-
-    <hr>
-
-    <h2>Shipment Overview</h2>
-
-    <div class="dashboard-stats">
+    <div class="admin-header">
         <div>
-            <h3>{{ total_shipments }}</h3>
-            <p>Total Shipments</p>
+            <p class="eyebrow">SWIFTHAUL OPERATIONS</p>
+            <h1>Admin Dashboard</h1>
+            <p>Welcome, {{ current_user.username }}. Manage shipments and rider applications.</p>
         </div>
 
-        <div>
-            <h3>{{ in_transit }}</h3>
-            <p>In Transit</p>
-        </div>
-
-        <div>
-            <h3>{{ delivered }}</h3>
-            <p>Delivered</p>
-        </div>
+        <form method="POST" action="{{ url_for('admin_logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit">Logout</button>
+        </form>
     </div>
 
-    <hr>
+    <!-- OVERVIEW -->
 
-    <h2>Manage Shipments</h2>
+    <section class="admin-section">
+        <h2>Operations Overview</h2>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Tracking ID</th>
-                <th>Sender</th>
-                <th>Recipient</th>
-                <th>Origin</th>
-                <th>Destination</th>
-                <th>Current Status</th>
-                <th>Update Status</th>
-            </tr>
-        </thead>
+        <div class="dashboard-stats">
 
-        <tbody>
-            {% for shipment in shipments %}
-            <tr>
-                <td>{{ shipment.tracking_id }}</td>
-                <td>{{ shipment.sender_name }}</td>
-                <td>{{ shipment.recipient_name }}</td>
-                <td>{{ shipment.origin }}</td>
-                <td>{{ shipment.destination }}</td>
-                <td>{{ shipment.status }}</td>
+            <div class="stat-card">
+                <h3>{{ total_shipments }}</h3>
+                <p>Total Shipments</p>
+            </div>
 
-                <td>
-                    <form method="POST"
-                          action="{{ url_for('update_shipment', shipment_id=shipment.id) }}">
+            <div class="stat-card">
+                <h3>{{ in_transit }}</h3>
+                <p>In Transit</p>
+            </div>
 
-                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="stat-card">
+                <h3>{{ delivered }}</h3>
+                <p>Delivered</p>
+            </div>
 
-                        <select name="status" required>
-                            {% for status in [
-                                "Booked",
-                                "Picked Up",
-                                "In Transit",
-                                "Arrived at Sorting Facility",
-                                "Out for Delivery",
-                                "Delivered",
-                                "Delivery Failed"
-                            ] %}
-                                <option value="{{ status }}"
-                                    {% if shipment.status == status %}selected{% endif %}>
-                                    {{ status }}
-                                </option>
-                            {% endfor %}
-                        </select>
+            <div class="stat-card">
+                <h3>{{ total_applications }}</h3>
+                <p>Total Rider Applications</p>
+            </div>
 
-                        <button type="submit">Update</button>
-                    </form>
-                </td>
-            </tr>
+            <div class="stat-card">
+                <h3>{{ pending_riders }}</h3>
+                <p>Pending Applications</p>
+            </div>
 
-            {% else %}
-            <tr>
-                <td colspan="7">No shipments registered yet.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+            <div class="stat-card">
+                <h3>{{ approved_riders }}</h3>
+                <p>Approved Riders</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SHIPMENT MANAGEMENT -->
+
+    <section class="admin-section">
+        <h2>Shipment Management</h2>
+        <p>Monitor shipments and update their delivery status.</p>
+
+        <div class="admin-table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tracking ID</th>
+                        <th>Sender</th>
+                        <th>Recipient</th>
+                        <th>Origin</th>
+                        <th>Destination</th>
+                        <th>Status</th>
+                        <th>Update</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for shipment in shipments %}
+                    <tr>
+                        <td>{{ shipment.tracking_id }}</td>
+                        <td>{{ shipment.sender_name }}</td>
+                        <td>{{ shipment.recipient_name }}</td>
+                        <td>{{ shipment.origin }}</td>
+                        <td>{{ shipment.destination }}</td>
+                        <td>{{ shipment.status }}</td>
+
+                        <td>
+                            <form method="POST"
+                                  action="{{ url_for('update_shipment', shipment_id=shipment.id) }}">
+
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                <select name="status" required>
+                                    {% for status in statuses %}
+                                        <option value="{{ status }}"
+                                            {% if shipment.status == status %}selected{% endif %}>
+                                            {{ status }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+
+                                <button type="submit">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="7">No shipments registered yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+
+    <!-- RIDER APPLICATION MANAGEMENT -->
+
+    <section class="admin-section">
+        <h2>Rider Applications</h2>
+        <p>Review applicants, inspect their documents and decide who can join the SwiftHaul delivery network.</p>
+
+        <div class="admin-table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Applicant</th>
+                        <th>Contact</th>
+                        <th>Location</th>
+                        <th>Vehicle</th>
+                        <th>Experience</th>
+                        <th>Documents</th>
+                        <th>Status</th>
+                        <th>Decision</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for rider in rider_applications %}
+                    <tr>
+                        <td>{{ rider.full_name }}</td>
+
+                        <td>
+                            {{ rider.email }}<br>
+                            {{ rider.phone }}
+                        </td>
+
+                        <td>{{ rider.operating_location }}</td>
+
+                        <td>{{ rider.vehicle_type }}</td>
+
+                        <td>{{ rider.experience or "Not provided" }}</td>
+
+                        <!-- SECURE DOCUMENT VIEWING -->
+
+                        <td>
+                            {% if rider.passport_photo_key %}
+                                <a href="{{ url_for('view_rider_document', application_id=rider.id, document_type='passport') }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    View Passport
+                                </a>
+                            {% else %}
+                                No passport uploaded
+                            {% endif %}
+
+                            <br>
+
+                            {% if rider.id_document_key %}
+                                <a href="{{ url_for('view_rider_document', application_id=rider.id, document_type='id') }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    View ID
+                                </a>
+                            {% else %}
+                                No ID uploaded
+                            {% endif %}
+                        </td>
+
+                        <td>{{ rider.status }}</td>
+
+                        <td>
+                            {% if rider.status == "Pending" %}
+
+                            <form method="POST"
+                                  action="{{ url_for('review_rider', application_id=rider.id) }}">
+
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                <button type="submit"
+                                        name="decision"
+                                        value="Approved">
+                                    Approve
+                                </button>
+
+                                <button type="submit"
+                                        name="decision"
+                                        value="Rejected">
+                                    Reject
+                                </button>
+
+                            </form>
+
+                            {% else %}
+                                Decision recorded
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="8">No rider applications received yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
 
 </div>
 
