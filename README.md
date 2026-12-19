@@ -38,3 +38,75 @@ Do not commit `.env`, database credentials, or production secrets to GitHub. For
 ## Important production work still required
 
 This is a functional learning starter, not a finished production logistics platform. Before public production use, add authentication and role-based access for staff, CSRF protection, rate limiting, stronger input validation, audit logging, database migrations, secure secret management, HTTPS, and controlled shipment-status updates. Do not expose an unauthenticated status-update route.
+
+
+## Infrastructure as Code (AWS CloudFormation)
+
+SwiftHaul network infrastructure is provisioned using AWS CloudFormation.
+
+The CloudFormation template is located at:
+
+`infrastructure/cloudformation/swifthaul-infrastructure.yaml`
+
+### Resources Provisioned
+
+The template creates the following resources:
+
+- Amazon VPC
+- Internet Gateway
+- VPC Gateway Attachment
+- Public Subnet
+- Private Subnet
+- Public Route Table
+- Private Route Table
+- Internet Route
+- Public Subnet Route Table Association
+- Private Subnet Route Table Association
+
+### AWS Region
+
+`eu-north-1` (Europe/Stockholm)
+
+### Validate the Template
+
+```bash
+aws cloudformation validate-template \
+  --template-body file://infrastructure/cloudformation/swifthaul-infrastructure.yaml \
+  --region eu-north-1
+```
+
+### Deploy Infrastructure
+
+```bash
+aws cloudformation deploy \
+  --template-file infrastructure/cloudformation/swifthaul-infrastructure.yaml \
+  --stack-name swifthaulCoudformation \
+  --region eu-north-1
+```
+
+### Inspect Deployment
+
+```bash
+aws cloudformation describe-stack-resources \
+  --stack-name swifthaulCoudformation \
+  --region eu-north-1 \
+  --output table
+```
+
+### Destroy Infrastructure
+
+```bash
+aws cloudformation delete-stack \
+  --stack-name swifthaulCoudformation \
+  --region eu-north-1
+```
+
+Wait for deletion to finish:
+
+```bash
+aws cloudformation wait stack-delete-complete \
+  --stack-name swifthaulCoudformation \
+  --region eu-north-1
+```
+
+**Note:** Deleting this CloudFormation stack removes the resources managed by this stack. It does not delete SwiftHaul's separate production infrastructure.
