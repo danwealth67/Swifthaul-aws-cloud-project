@@ -1,0 +1,95 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: SwiftHaul network infrastructure using AWS CloudFormation
+
+Resources:
+
+  SwiftHaulVPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.20.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - Key: Name
+          Value: SwiftHaul-IaC-VPC
+        - Key: Project
+          Value: SwiftHaul
+        - Key: Environment
+          Value: Development
+
+  SwiftHaulInternetGateway:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+        - Key: Name
+          Value: SwiftHaul-IaC-IGW
+        - Key: Project
+          Value: SwiftHaul
+
+  SwiftHaulGatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref SwiftHaulVPC
+      InternetGatewayId: !Ref SwiftHaulInternetGateway
+
+  SwiftHaulPublicSubnet1:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref SwiftHaulVPC
+      CidrBlock: 10.20.1.0/24
+      AvailabilityZone: !Select [0, !GetAZs ""]
+      MapPublicIpOnLaunch: true
+      Tags:
+        - Key: Name
+          Value: SwiftHaul-Public-Subnet-1
+        - Key: Project
+          Value: SwiftHaul
+
+  SwiftHaulPrivateSubnet1:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref SwiftHaulVPC
+      CidrBlock: 10.20.10.0/24
+      AvailabilityZone: !Select [0, !GetAZs ""]
+      MapPublicIpOnLaunch: false
+      Tags:
+        - Key: Name
+          Value: SwiftHaul-Private-Subnet
+        - Key: Project
+          Value: SwiftHaul
+
+  SwiftHaulPublicRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref SwiftHaulVPC
+      Tags:
+        - Key: Name
+          Value: SwiftHaul-Public-Route-Table
+
+  SwiftHaulInternetRoute:
+    Type: AWS::EC2::Route
+    DependsOn: SwiftHaulGatewayAttachment
+    Properties:
+      RouteTableId: !Ref SwiftHaulPublicRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref SwiftHaulInternetGateway
+
+  SwiftHaulPublicSubnetAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref SwiftHaulPublicSubnet1
+      RouteTableId: !Ref SwiftHaulPublicRouteTable
+
+  SwiftHaulPrivateRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref SwiftHaulVPC
+      Tags:
+        - Key: Name
+          Value: SwiftHaul-Private-Route-Table
+
+  SwiftHaulPrivateSubnetAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref SwiftHaulPrivateSubnet1
+      RouteTableId: !Ref SwiftHaulPrivateRouteTable
