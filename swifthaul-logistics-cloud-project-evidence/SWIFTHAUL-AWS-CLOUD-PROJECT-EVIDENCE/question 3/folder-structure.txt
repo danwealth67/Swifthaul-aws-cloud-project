@@ -1,0 +1,362 @@
+Folder PATH listing
+Volume serial number is D8C5-6E20
+C:.
+|   amazon-elastic-cache.png
+|   Aws Budget  Video.mp4
+|   Aws Budget -1.png
+|   Aws Budget -2.png
+|   Aws Budget -3.png
+|   Aws Budget -4.png
+|   Aws Budget overview 1.png
+|   Aws Budget overview.png
+|   Aws Budget S1.png
+|   Aws Budget S2.png
+|   Aws Budget S3.png
+|   Aws Budget S4.png
+|   Aws create subnet 1 - Copy.png
+|   Aws create subnet 1.png
+|   Aws create subnet 2 - Copy.png
+|   Aws create subnet 2.png
+|   Aws create vpc - Copy.png
+|   Aws create vpc.png
+|   Aws create vpc1 - Copy.png
+|   Aws create vpc1.png
+|   aws paramters-role.mp4
+|   AWS Solutions Architect Capstone Project Building SwiftHaul on AWS.pdf
+|   aws-cloudfront.png
+|   aws-content-viewing(CDN).png
+|   aws-create auto scaling group 3.png
+|   aws-create auto scaling group 4.png
+|   aws-create auto scaling group 5.png
+|   aws-create-parameter 1.png
+|   aws-create-parameter 2.png
+|   aws-create-parameter 3.png
+|   aws-create-parameter DB 1.png
+|   aws-create-parameter DB 2.png
+|   aws-create-parameter DB 3.png
+|   AWS-CREATE-PARAMETER.png
+|   aws-ec2-swifthaul.png
+|   aws-iam-role.png
+|   aws-swifthaul-asg 1.png
+|   aws-swifthaul-auto-scaling-group.mp4
+|   aws-upload-to-s3.mp4
+|   AWS_CLI_Field_Guide.docx
+|   BASH VPC VARAIBLE.png
+|   Bash Vpc Variables.png
+|   bash vpc.png
+|   Db sg.png
+|   ec2-launch-template.mp4
+|   elastic-cache-sg.png
+|   Elastic-cache-testing.png
+|   folder-structure.txt
+|   git commands.docx
+|   installing-redis-for-cache.png
+|   is_flask_respoding_to_request.png
+|   Laun template 1.png
+|   Launch Template video.mp4
+|   LP.png
+|   NAT Gateway - Copy.png
+|   nat gateway swifthaul.png
+|   NAT Gateway..png
+|   NAT Gateway.png
+|   ola-swifthaul-vpc-setup.mp4
+|   route table private - Copy.png
+|   route table private.png
+|   route table1 - Copy.png
+|   route table1.png
+|   RT DB subnet association - Copy.png
+|   RT DB subnet association.png
+|   Rtb public edit routes - Copy.png
+|   Rtb public edit routes.png
+|   Rtb public Su - Copy.png
+|   Rtb public Su. - Copy.png
+|   Rtb public Su..png
+|   Rtb public Su.png
+|   RTO.docx
+|   s3-bucket.png
+|   secure-document-viewing.png
+|   security groups.mp4
+|   sg app.png
+|   subnet app a - Copy.png
+|   subnet app a.png
+|   subnet Db  - Copy.png
+|   subnet Db .png
+|   subnet public a - Copy.png
+|   subnet public a.png
+|   subnet public b - Copy.png
+|   subnet public b.png
+|   swiftahul-ALB - 2.png
+|   swiftahul-ALB - 3.png
+|   swiftahul-ALB - 4.png
+|   swiftahul-ALB - 5.png
+|   swiftahul-ALB - 6.png
+|   swiftahul-ALB - 7.png
+|   swiftahul-ALB - 8.png
+|   swiftahul-ALB - 9.png
+|   swiftahul-ALB -1 .png
+|   swifthaul -igw - Copy.png
+|   swifthaul -igw. - Copy.png
+|   swifthaul -igw..png
+|   swifthaul -igw.png
+|   Swifthaul Aws Project.docx
+|   swifthaul DB-Postgree.mp4
+|   swifthaul role.png
+|   swifthaul TG Video.mp4
+|   swifthaul-admin-dashboard 1.png
+|   swifthaul-admin-dashboard 2.png
+|   swifthaul-admin-dashboard.png
+|   swifthaul-ALB-video.mp4
+|   swifthaul-cache-1.png
+|   swifthaul-cache-2.png
+|   swifthaul-cache-3.png
+|   swifthaul-cache-4.png
+|   swifthaul-cache-5.png
+|   swifthaul-cache-6.png
+|   swifthaul-cloudfront-1a.png
+|   swifthaul-cloudfront-1b.png
+|   swifthaul-cloudfront-2a.png
+|   swifthaul-cloudfront-2b.png
+|   swifthaul-cloudfront-3.png
+|   swifthaul-cloudfront-3b.png
+|   swifthaul-db-postgree-1.png
+|   swifthaul-db-postgree-2.png
+|   swifthaul-db-postgree-3.png
+|   swifthaul-deployment-video.mp4
+|   swifthaul-dynamoDB-1.png
+|   swifthaul-dynamoDB-2.png
+|   swifthaul-dynamoDB-3.png
+|   swifthaul-dynamoDB-4.png
+|   swifthaul-dynanmoDB-tracking-query.png
+|   swifthaul-ec2-checking-resources-1.png
+|   swifthaul-ec2-checking-resources-2.png
+|   swifthaul-ec2-checking-resources-3.mp4
+|   swifthaul-ec2-health-check.png
+|   swifthaul-ec2-redeployment 1.png
+|   swifthaul-ec2-redeployment 2.png
+|   swifthaul-ec2-redeployment 3.png
+|   swifthaul-ec2-redeployment 4.png
+|   swifthaul-ec2-redeployment 5.png
+|   swifthaul-ec2-redeployment 6.png
+|   swifthaul-ec2-redeployment 7.png
+|   swifthaul-ec2-redeployment 8.png
+|   swifthaul-ec2-redeployment.png
+|   swifthaul-ec2-service-check.mp4
+|   swifthaul-ec2-ssm-connect-1.png
+|   swifthaul-ec2-ssm-connect-2.png
+|   swifthaul-ec2-valkey-cache-invalidation-succesful.mp4
+|   swifthaul-ec2-valkey-cache-invalidation-succesful.png
+|   swifthaul-ec2-valkey-cache-troubleshooting-1.png
+|   swifthaul-ec2-valkey-cache-troubleshooting-2.png
+|   swifthaul-ec2-valkey-cache-troubleshooting-video-1.mp4
+|   swifthaul-elastic-cache-sg-.png
+|   swifthaul-elastic-cache-sg-troubleshooting-1.png
+|   swifthaul-elastic-cache-SG.png
+|   swifthaul-elastic-cache-troubleshooting-2.png
+|   swifthaul-elastic-cache.py.png
+|   swifthaul-elastic-troubleshooting-2.png
+|   swifthaul-guineacorn-check.png
+|   swifthaul-ola-alb-check .png
+|   swifthaul-ola-alb-check1.png
+|   swifthaul-ola-role(SwiftHaulRiderDocumentsS3Access) 1.png
+|   swifthaul-ola-role.mp4
+|   swifthaul-ola-TG-check.png
+|   swifthaul-posgress 1.png
+|   swifthaul-postgress.png
+|   swifthaul-role-SwiftHaulRiderDocumentsS3Access 1.png
+|   swifthaul-role-SwiftHaulRiderDocumentsS3Access 2.png
+|   swifthaul-role-SwiftHaulRiderDocumentsS3Access 3.png
+|   swifthaul-role-SwiftHaulRiderDocumentsS3Access 4.png
+|   swifthaul-s3-management-lifecycle 1.png
+|   swifthaul-s3-management-lifecycle 2.png
+|   swifthaul-s3-management-lifecycle 3.png
+|   swifthaul-s3-management-lifecycle 4.png
+|   swifthaul-s3-management-lifecycle-created-succesful.png
+|   swifthaul-s3-management-lifecycle.png
+|   swifthaul-s3-management.png
+|   swifthaul-s3-storage-create1.png
+|   swifthaul-s3-storage-create2.png
+|   swifthaul-s3-storage-create3.png
+|   swifthaul-s3-storage-create4.png
+|   swifthaul-s3-storage-create5.png
+|   swifthaul-s3-testing.mp4
+|   swifthaul-service-running-check.png
+|   swifthaul-TG-1.png
+|   swifthaul-TG-2.png
+|   swifthaul-TG-3.png
+|   swifthaul-TG-4.png
+|   swifthaul-TG-5.png
+|   swifthaul-website-1.png
+|   swifthaul-website-rider-application-succesful.png
+|   swifthaul-website-rider-application.png
+|   swifthaul-website-testing-video.mp4
+|   swifthaul-website-tracking-id.png
+|   Swifthaul_AWS_project.docx
+|   swifthaul_DB-create 1.png
+|   swifthaul_DB_C 1.png
+|   swifthaul_DB_C.png
+|   swifthaul_DB_Group 1.png
+|   swifthaul_DB_Group 2.png
+|   swifthaul_DB_Group 3.png
+|   swifthaul_DB_Group 4.png
+|   swifthaul_DB_Group 5.png
+|   swifthaul_DB_Group 6.png
+|   swifthaul_DB_Group 7.png
+|   swifthaul_DB_Group 8.png
+|   swifthaul_DB_Group video.mp4
+|   SwiftHaul_OPERATIONS_Runbook.md
+|   swifthaul_shipment 2.png
+|   swifthaul_shipment.png
+|   Switchaul Aws Project.docx
+|   Target Group 1.png
+|   vpc 1.mp4
+|   vpc dashboard - Copy.png
+|   vpc dashboard.png
+|   vpc edit.png
+|   
++---question 1
++---question 2
++---question 3
++---question 4
++---question 5
++---question 6
++---question 7
+\---VPC
+    |   Aws create subnet 1 - Copy.png
+    |   Aws create subnet 2 - Copy.png
+    |   Aws create vpc - Copy.png
+    |   Aws create vpc1 - Copy.png
+    |   NAT Gateway - Copy.png
+    |   nat gateway swifthaul.png
+    |   README.md
+    |   route table private - Copy.png
+    |   route table1 - Copy.png
+    |   RT DB subnet association - Copy.png
+    |   Rtb public edit routes - Copy.png
+    |   Rtb public Su - Copy.png
+    |   Rtb public Su. - Copy.png
+    |   subnet app a - Copy.png
+    |   subnet Db  - Copy.png
+    |   subnet public a - Copy.png
+    |   subnet public b - Copy.png
+    |   swifthaul -igw - Copy.png
+    |   swifthaul -igw. - Copy.png
+    |   vpc dashboard - Copy.png
+    |   vpc edit.png
+    |   
+    \---.git
+        |   COMMIT_EDITMSG
+        |   config
+        |   description
+        |   HEAD
+        |   index
+        |   
+        +---branches
+        +---hooks
+        |       applypatch-msg.sample
+        |       commit-msg.sample
+        |       fsmonitor-watchman.sample
+        |       post-update.sample
+        |       pre-applypatch.sample
+        |       pre-commit.sample
+        |       pre-merge-commit.sample
+        |       pre-push.sample
+        |       pre-rebase.sample
+        |       pre-receive.sample
+        |       prepare-commit-msg.sample
+        |       push-to-checkout.sample
+        |       sendemail-validate.sample
+        |       update.sample
+        |       
+        +---info
+        |       exclude
+        |       
+        +---logs
+        |   |   HEAD
+        |   |   
+        |   \---refs
+        |       +---heads
+        |       |       main
+        |       |       
+        |       \---remotes
+        |           \---origin
+        |                   main
+        |                   
+        +---objects
+        |   +---00
+        |   |       b443ee10d52bf1c2ddeea115397ec055a20d63
+        |   |       
+        |   +---13
+        |   |       334a4da5e5d884aa7922d8403fc35c26b18d69
+        |   |       
+        |   +---1a
+        |   |       3001e1e7766300208dee0cf930625b02923dc6
+        |   |       
+        |   +---2c
+        |   |       0fe4723f58010445a3f9bd7019cec85366ea68
+        |   |       
+        |   +---45
+        |   |       f95f2ccbfc8df225d833f88db3d51ded880e6a
+        |   |       
+        |   +---46
+        |   |       e2817f1aab9365f0a14d02732e808882da30f9
+        |   |       
+        |   +---49
+        |   |       6d9c45506f94b9010444ac5d4f036c4d243bb1
+        |   |       
+        |   +---4b
+        |   |       52654f0db3baf4998161b8f0f7a53b985f9a3b
+        |   |       
+        |   +---61
+        |   |       31cd51b8fa047388b7f4c35fd816c70472277d
+        |   |       
+        |   +---78
+        |   |       25ee61cc94f843bd02cdf820d4714b84bf7492
+        |   |       
+        |   +---82
+        |   |       13b778080a20f70a9f97d1bb025a2c22ea4d72
+        |   |       
+        |   +---9c
+        |   |       56b6e070a77d3036d60bbda286814d9f22ae6c
+        |   |       
+        |   +---9d
+        |   |       8a4f975ba4eed2200c69ed902fc3d5e87726ad
+        |   |       
+        |   +---b1
+        |   |       ba90e2078ea3922ea75a3e9841c72e4bda26d7
+        |   |       
+        |   +---bb
+        |   |       24cffe87acfc944e8129b869e8f80cad2b5b69
+        |   |       
+        |   +---c8
+        |   |       df385753296adb223dbbb513699365e0134c03
+        |   |       
+        |   +---d2
+        |   |       3fc47806273261971ebbb977fa6ad7c8cf1c80
+        |   |       
+        |   +---d3
+        |   |       92e16d085e4753f4979dfb73ff3592cd157b89
+        |   |       
+        |   +---d5
+        |   |       d397df214a3e3bb7e8e0707dd18a04b56e45de
+        |   |       
+        |   +---df
+        |   |       079d7241f8a37e3a0b2cac4fd854d33389e833
+        |   |       
+        |   +---e1
+        |   |       c02dbadc688be0ca972a20a8c30e0ccc3b293d
+        |   |       
+        |   +---ef
+        |   |       0e07fc8b3ef2cd8dd67ab12423cd8fd635239b
+        |   |       9f00daddc6df8c9e80c4e22bc53749e27e85c7
+        |   |       
+        |   +---info
+        |   \---pack
+        \---refs
+            +---heads
+            |       main
+            |       
+            +---remotes
+            |   \---origin
+            |           main
+            |           
+            \---tags
